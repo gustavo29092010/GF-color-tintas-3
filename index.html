@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gf Color Tintas | A cor da sua vida</title>
+    <style>
+        /* ================= CSS (ESTILOS) ================= */
+        :root {
+            /* Variável de cor principal que o JavaScript vai alterar */
+            --cor-primaria: #e74c3c; 
+            --cor-escura: #2c3e50;
+            --cor-clara: #ecf0f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: var(--cor-escura);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+            transition: color 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-primaria);
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--cor-primaria);
+            transition: color 0.3s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Seção Teste de Cores */
+        .paleta-cores {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .paleta-cores h3 {
+            margin-bottom: 15px;
+            color: var(--cor-escura);
+        }
+
+        .cor-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .cor-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* Produtos */
+        .produtos {
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .produtos h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--cor-escura);
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--cor-primaria);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            color: var(--cor-escura);
+        }
+
+        /* Contato */
+        .contato {
+            background-color: var(--cor-clara);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-escura);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">Gf Color Tintas</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Teste de Cor Interativo -->
+    <div class="paleta-cores">
+        <h3>Qual é a sua cor favorita? Clique e pinte o site!</h3>
+        <div class="cor-btn" style="background-color: #e74c3c;" onclick="mudarCor('#e74c3c')"></div>
+        <div class="cor-btn" style="background-color: #3498db;" onclick="mudarCor('#3498db')"></div>
+        <div class="cor-btn" style="background-color: #2ecc71;" onclick="mudarCor('#2ecc71')"></div>
+        <div class="cor-btn" style="background-color: #f39c12;" onclick="mudarCor('#f39c12')"></div>
+        <div class="cor-btn" style="background-color: #9b59b6;" onclick="mudarCor('#9b59b6')"></div>
+    </div>
+
+    <!-- Banner -->
+    <section id="inicio" class="hero">
+        <h1>Bem-vindo à <span>Gf Color Tintas</span></h1>
+        <p>A maior variedade de tintas acrílicas, esmaltes, vernizes e acessórios para transformar a sua casa e a sua vida.</p>
+        <a href="#produtos" class="btn">Ver Nossos Produtos</a>
+    </section>
+
+    <!-- Seção de Produtos -->
+    <section id="produtos" class="produtos">
+        <h2>Nossas Linhas de Produtos</h2>
+        <div class="grid-produtos">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3209/3209041.png" width="64" alt="Tinta Acrílica">
+                <h3>Tintas Acrílicas</h3>
+                <p>Ideal para paredes internas e externas. Cores vivas, laváveis e com alta durabilidade.</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/1792/1792193.png" width="64" alt="Esmalte Sintético">
+                <h3>Esmalte e Madeira</h3>
+                <p>Proteção e brilho perfeito para portas, janelas, metais e madeiras em geral.</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3238/3238712.png" width="64" alt="Spray">
+                <h3>Tintas Spray</h3>
+                <p>Praticidade e secagem rápida para artesanatos e pequenos reparos do dia a dia.</p>
+            </div>
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/103/103445.png" width="64" alt="Acessórios">
+                <h3>Acessórios</h3>
+                <p>Rolos, pincéis, lixas, fitas e bandejas. Tudo o que seu pintor precisa!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato -->
+    <section id="contato" class="contato">
+        <h2>Faça um Orçamento</h2>
+        <p style="margin-bottom: 20px;">Preencha os dados abaixo e entraremos em contato com as melhores ofertas.</p>
+        <form id="formContato">
+            <input type="text" id="nome" placeholder="Seu Nome" required>
+            <input type="tel" id="telefone" placeholder="Seu Telefone / WhatsApp" required>
+            <textarea id="mensagem" rows="5" placeholder="O que você precisa pintar?" required></textarea>
+            <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2024 Gf Color Tintas. Todos os direitos reservados. | Trazendo cor para sua vida!</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT (INTERATIVIDADE) ================= -->
+    <script>
+        // Função para mudar a cor tema do site
+        function mudarCor(cor) {
+            // Altera a variável CSS global '--cor-primaria'
+            document.documentElement.style.setProperty('--cor-primaria', cor);
+        }
+
+        // Função para simular o envio do formulário
+        document.getElementById('formContato').addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Impede que a página recarregue
+            
+            let nome = document.getElementById('nome').value;
+            
+            alert("Olá, " + nome + "! A Gf Color Tintas agradece seu contato. Entraremos em contato em breve para fechar o orçamento!");
+            
+            // Limpa o formulário
+            this.reset();
+        });
+    </script>
+</body>
+</html>
